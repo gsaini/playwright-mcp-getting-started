@@ -33,6 +33,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.4.15",
+    "@fission-ai/openspec": "^1.4.1",
     "@tailwindcss/vite": "^4.3.0",
     "@vitejs/plugin-react": "^6.0.2",
     "markdownlint-cli2": "^0.22.1",

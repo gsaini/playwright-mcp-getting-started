@@ -263,7 +263,39 @@ Rule configuration:
   rule set with `MD013` (line length) and `MD033` (inline HTML) disabled
   because the README intentionally uses wide prose and shields.io badge
   markup. `MD024` is restricted to `siblings_only` so the same heading
-  text can appear under different parents.
+  text can appear under different parents. OpenSpec-managed markdown
+  (`.claude/commands/opsx/`, `.claude/skills/openspec-*/`, `openspec/`) is
+  excluded — it has its own `openspec validate`.
+
+## Spec-driven changes (OpenSpec)
+
+Larger changes are planned with
+[OpenSpec](https://github.com/Fission-AI/OpenSpec), a spec-driven-development
+layer for AI coding assistants. You describe a change in plain English;
+OpenSpec scaffolds a proposal, design, task list, and delta specs under
+`openspec/`. You implement against the tasks, then archive — merging the
+deltas into the source-of-truth specs in `openspec/specs/`.
+
+It's wired into Claude Code as slash commands (restart the IDE after install
+to load them):
+
+| Command | What it does |
+| --- | --- |
+| `/opsx:propose "<idea>"` | Create a change, generate proposal + design + tasks |
+| `/opsx:apply` | Implement the tasks for a change |
+| `/opsx:archive` | Archive a finished change, merge its delta specs |
+| `/opsx:explore`, `/opsx:sync` | Browse changes / sync deltas into main specs |
+
+OpenSpec is a **devDependency**, so the CLI runs through pnpm:
+
+```bash
+pnpm exec openspec list        # active changes
+pnpm exec openspec validate    # structural check of specs + changes
+```
+
+The generated slash commands call `pnpm exec openspec` for the same reason.
+The [pnpm-workspace.yaml](pnpm-workspace.yaml) entry approves OpenSpec's
+cosmetic postinstall so pnpm 11's build-script gate doesn't block `pnpm exec`.
 
 ## MCP-LIVE — authoring with a live browser
 

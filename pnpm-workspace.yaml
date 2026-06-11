@@ -1,0 +1,5 @@
+# @fission-ai/openspec ships a cosmetic postinstall (a shell-completion tip).
+# Approving it clears pnpm 11's ignored-build-scripts gate, which otherwise
+# makes `pnpm exec openspec` exit 1 on its dependency-status precheck.
+allowBuilds:
+  '@fission-ai/openspec': true
