@@ -20,6 +20,16 @@
     "MD003": { "style": "atx" }
   },
   "globs": ["**/*.md"],
-  "ignores": ["node_modules/**", "app/dist/**", ".playwright-mcp/**"],
+  // OpenSpec owns the markdown under .claude/{commands/opsx,skills/openspec-*}
+  // and openspec/ — it regenerates them via `openspec update` and validates
+  // them with `openspec validate`, so the project's prose rules don't apply.
+  "ignores": [
+    "node_modules/**",
+    "app/dist/**",
+    ".playwright-mcp/**",
+    ".claude/commands/opsx/**",
+    ".claude/skills/openspec-*/**",
+    "openspec/**"
+  ],
   "gitignore": true
 }
