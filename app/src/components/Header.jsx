@@ -7,11 +7,13 @@ import { Link, NavLink, useNavigate } from "react-router-dom";
 
 import { useAuth } from "../hooks/useAuth.jsx";
 import { useCart } from "../hooks/useCart.jsx";
+import { useWishlist } from "../hooks/useWishlist.jsx";
 import ThemeToggle from "./ThemeToggle.jsx";
 
 export default function Header() {
   const { user, logout } = useAuth();
   const { itemCount } = useCart();
+  const { count: wishlistCount } = useWishlist();
   const navigate = useNavigate();
 
   return (
@@ -44,6 +46,16 @@ export default function Header() {
               Catalog
             </NavLink>
             <NavLink
+              to="/wishlist"
+              className={({ isActive }) =>
+                `rounded-full px-3 py-1.5 text-sm font-medium transition ${
+                  isActive ? "bg-surface-2 text-fg" : "text-muted hover:bg-surface-2 hover:text-fg"
+                }`
+              }
+            >
+              Wishlist
+            </NavLink>
+            <NavLink
               to="/cart"
               className={({ isActive }) =>
                 `rounded-full px-3 py-1.5 text-sm font-medium transition ${
@@ -58,6 +70,24 @@ export default function Header() {
 
         <div className="ml-auto flex items-center gap-3">
           <ThemeToggle />
+
+          {user && (
+            <Link
+              to="/wishlist"
+              aria-label={`Wishlist with ${wishlistCount} item${wishlistCount === 1 ? "" : "s"}`}
+              className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface-2 text-fg hover:bg-surface-3"
+            >
+              <span aria-hidden="true">♥</span>
+              {wishlistCount > 0 && (
+                <span
+                  data-testid="wishlist-badge"
+                  className="absolute -right-1 -top-1 inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-brand-600 px-1 text-[11px] font-semibold text-white"
+                >
+                  {wishlistCount}
+                </span>
+              )}
+            </Link>
+          )}
 
           {user && (
             <Link

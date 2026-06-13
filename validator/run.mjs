@@ -32,6 +32,7 @@ import {
   checkoutScenarios,
   themeScenarios,
   visualScenarios,
+  wishlistScenarios,
 } from "./scenarios/index.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -105,6 +106,9 @@ async function main() {
     await checkoutScenarios(mcp);
     await themeScenarios(mcp);
     await visualScenarios(mcp, APP_URL, SHOTS);
+    // Runs last: it resets its own storage, so it won't perturb the screenshots
+    // the visual group just captured.
+    await wishlistScenarios(mcp, APP_URL);
 
     report();
   } finally {

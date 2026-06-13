@@ -6,6 +6,7 @@ import App from "./App.jsx";
 import { AuthProvider } from "./hooks/useAuth.jsx";
 import { CartProvider } from "./hooks/useCart.jsx";
 import { ThemeProvider } from "./hooks/useTheme.jsx";
+import { WishlistProvider } from "./hooks/useWishlist.jsx";
 import "./styles.css";
 
 createRoot(document.getElementById("root")).render(
@@ -14,7 +15,9 @@ createRoot(document.getElementById("root")).render(
       <ThemeProvider>
         <AuthProvider>
           <CartProvider>
-            <App />
+            <WishlistProvider>
+              <App />
+            </WishlistProvider>
           </CartProvider>
         </AuthProvider>
       </ThemeProvider>
