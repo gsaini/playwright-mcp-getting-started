@@ -8,11 +8,13 @@ import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { getProduct } from "../data/products.js";
 import { useCart } from "../hooks/useCart.jsx";
+import { useWishlist } from "../hooks/useWishlist.jsx";
 
 export default function ProductDetail() {
   const { id } = useParams();
   const product = getProduct(id);
   const { add } = useCart();
+  const { has, toggle } = useWishlist();
   const navigate = useNavigate();
 
   const [qty, setQty] = useState(1);
@@ -37,6 +39,7 @@ export default function ProductDetail() {
 
   const inStock = product.stock > 0;
   const maxQty = Math.min(product.stock, 10);
+  const saved = has(product.id);
 
   function handleAdd() {
     add(product.id, qty);
@@ -135,6 +138,21 @@ export default function ProductDetail() {
             className="inline-flex items-center justify-center rounded-full border border-border bg-surface-2 px-5 py-2.5 text-sm font-semibold text-fg hover:bg-surface-3 disabled:cursor-not-allowed disabled:opacity-50"
           >
             Buy now
+          </button>
+          <button
+            type="button"
+            data-testid="wishlist-toggle"
+            aria-pressed={saved}
+            aria-label={
+              saved ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`
+            }
+            onClick={() => toggle(product.id)}
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-surface-2 px-5 py-2.5 text-sm font-semibold text-fg hover:bg-surface-3"
+          >
+            <span aria-hidden="true" className={saved ? "text-danger" : "text-muted"}>
+              {saved ? "♥" : "♡"}
+            </span>
+            {saved ? "Saved" : "Save"}
           </button>
         </div>
 

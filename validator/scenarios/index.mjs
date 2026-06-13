@@ -9,3 +9,4 @@ export { catalogScenarios } from "./catalog.mjs";
 export { checkoutScenarios } from "./checkout.mjs";
 export { themeScenarios } from "./theme.mjs";
 export { visualScenarios } from "./visual.mjs";
+export { wishlistScenarios } from "./wishlist.mjs";

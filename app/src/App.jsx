@@ -13,6 +13,7 @@ import Checkout from "./routes/Checkout.jsx";
 import Login from "./routes/Login.jsx";
 import OrderSuccess from "./routes/OrderSuccess.jsx";
 import ProductDetail from "./routes/ProductDetail.jsx";
+import Wishlist from "./routes/Wishlist.jsx";
 
 export default function App() {
   return (
@@ -42,6 +43,14 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <Cart />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/wishlist"
+            element={
+              <ProtectedRoute>
+                <Wishlist />
               </ProtectedRoute>
             }
           />

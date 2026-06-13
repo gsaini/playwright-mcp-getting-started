@@ -7,6 +7,8 @@
 
 import { Link } from "react-router-dom";
 
+import { useWishlist } from "../hooks/useWishlist.jsx";
+
 /**
  * @param {{ product: import("../data/products.js").Product }} props
  */
@@ -14,12 +16,30 @@ export default function ProductCard({ product }) {
   const inStock = product.stock > 0;
   const lowStock = inStock && product.stock <= 5;
 
+  const { has, toggle } = useWishlist();
+  const saved = has(product.id);
+
   return (
     <article
       data-testid="product-card"
       data-product-id={product.id}
-      className="group flex flex-col overflow-hidden rounded-(--radius-card) border border-border bg-surface-2 transition hover:-translate-y-0.5 hover:border-brand-500 hover:shadow-lg"
+      className="group relative flex flex-col overflow-hidden rounded-(--radius-card) border border-border bg-surface-2 transition hover:-translate-y-0.5 hover:border-brand-500 hover:shadow-lg"
     >
+      <button
+        type="button"
+        data-testid="wishlist-toggle"
+        aria-pressed={saved}
+        aria-label={
+          saved ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`
+        }
+        onClick={() => toggle(product.id)}
+        className="absolute right-2 top-2 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-surface/85 text-base leading-none backdrop-blur transition hover:bg-surface-3"
+      >
+        <span aria-hidden="true" className={saved ? "text-danger" : "text-muted"}>
+          {saved ? "♥" : "♡"}
+        </span>
+      </button>
+
       <div
         aria-hidden="true"
         className="flex aspect-[4/3] items-center justify-center bg-gradient-to-br from-brand-50 to-brand-200 text-6xl dark:from-brand-700/30 dark:to-brand-500/10"
